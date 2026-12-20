@@ -8,4 +8,5 @@ urlpatterns = [
     path('about/', views.about, name='about'),
     path('officials/', views.officials, name='officials'),
     path('contact/', views.contact, name='contact'),
+    path('dashboard/', views.dashboard_home, name='dashboard_home'),
 ]

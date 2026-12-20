@@ -1,0 +1,76 @@
+{% load static %}
+{% load tailwind_cli %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dashboard{% endblock %} | ISABANG TAYABAS YOUTH</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+    {% tailwind_css %}
+</head>
+<body class="bg-softwhite text-navy font-sans antialiased">
+
+    <!-- Dark overlay behind the sidebar on phones -->
+    <div id="sidebar-overlay" class="fixed inset-0 z-30 hidden bg-black/50 lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 -translate-x-full overflow-y-auto bg-navy text-white transition-transform lg:translate-x-0">
+        <div class="flex h-16 items-center gap-3 border-b border-white/10 px-4">
+            <img src="{% static 'images/sk-logo.png' %}" alt="SK Barangay Isabang logo" class="h-10 w-10 rounded-full object-cover">
+            <span class="font-heading font-extrabold text-sm leading-tight">ISABANG TAYABAS YOUTH</span>
+        </div>
+
+        <nav class="px-3 py-4 text-sm font-medium">
+            <a href="{% url 'dashboard_home' %}" class="block rounded-md bg-white/10 px-3 py-2">Dashboard Overview</a>
+            <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Youth Management</a>
+            <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Announcements</a>
+            <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Programs</a>
+            <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Events</a>
+            <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Event Registrations</a>
+            <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Attendance</a>
+            <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Projects</a>
+            <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Transparency</a>
+            <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Documents</a>
+            <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">SK Officials</a>
+            <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Messages and Inquiries</a>
+            <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">User Management</a>
+            <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Activity Logs</a>
+        </nav>
+
+        <div class="border-t border-white/10 px-3 py-4 text-sm font-medium">
+            <a href="{% url 'home' %}" class="block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">&larr; View public website</a>
+        </div>
+    </aside>
+
+    <!-- Main area -->
+    <div class="lg:pl-64">
+
+        <!-- Top bar -->
+        <header class="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3">
+                <button id="sidebar-toggle" type="button" aria-label="Open sidebar"
+                        class="inline-flex items-center justify-center rounded-md p-2 hover:bg-slate-100 lg:hidden">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+                <h1 class="font-heading font-bold text-lg">{% block page_title %}Dashboard{% endblock %}</h1>
+            </div>
+            <div class="text-sm text-navy/60">Not signed in</div>
+        </header>
+
+        <!-- Page content -->
+        <main class="p-4 sm:p-6 lg:p-8">
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

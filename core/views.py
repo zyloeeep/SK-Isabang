@@ -75,3 +75,6 @@ def officials(request):
 
 def contact(request):
     return render(request, 'core/contact.html')
+
+def dashboard_home(request):
+    return render(request, 'dashboard/home.html')
