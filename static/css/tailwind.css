@@ -46,6 +46,7 @@
     --color-sk-gold: #E7B52E;
     --color-sk-green: #27A85A;
     --color-sk-blue: #168FC4;
+    --color-sk-pink: #EB4B91;
     --color-sk-orange: #F18A3B;
     --color-sk-royal: #183E70;
     --font-heading: "Manrope", sans-serif;
@@ -254,6 +255,9 @@
   .inline-flex {
     display: inline-flex;
   }
+  .h-1 {
+    height: var(--spacing);
+  }
   .h-6 {
     height: calc(var(--spacing) * 6);
   }
@@ -265,6 +269,9 @@
   }
   .h-16 {
     height: calc(var(--spacing) * 16);
+  }
+  .h-20 {
+    height: calc(var(--spacing) * 20);
   }
   .h-48 {
     height: calc(var(--spacing) * 48);
@@ -280,6 +287,9 @@
   }
   .w-12 {
     width: calc(var(--spacing) * 12);
+  }
+  .w-20 {
+    width: calc(var(--spacing) * 20);
   }
   .w-48 {
     width: calc(var(--spacing) * 48);
@@ -363,11 +373,20 @@
   .bg-navy {
     background-color: var(--color-navy);
   }
+  .bg-sk-blue {
+    background-color: var(--color-sk-blue);
+  }
   .bg-sk-blue\/10 {
     background-color: color-mix(in srgb, #168FC4 10%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-sk-blue) 10%, transparent);
     }
+  }
+  .bg-sk-gold {
+    background-color: var(--color-sk-gold);
+  }
+  .bg-sk-green {
+    background-color: var(--color-sk-green);
   }
   .bg-sk-green\/10 {
     background-color: color-mix(in srgb, #27A85A 10%, transparent);
@@ -380,6 +399,9 @@
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-sk-orange) 10%, transparent);
     }
+  }
+  .bg-sk-pink {
+    background-color: var(--color-sk-pink);
   }
   .bg-sk-red\/10 {
     background-color: color-mix(in srgb, #E5263D 10%, transparent);
