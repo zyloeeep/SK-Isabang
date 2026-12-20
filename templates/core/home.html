@@ -41,32 +41,83 @@
     </div>
 </section>
 
-<!-- Upcoming events -->
-<section class="bg-white">
+<!-- Latest announcements -->
+<section class="bg-softwhite">
     <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <p class="text-sm font-semibold uppercase tracking-wider text-sk-royal">Don't miss out</p>
-                <h2 class="mt-1 font-heading font-extrabold text-navy text-2xl sm:text-3xl">Upcoming Events</h2>
+                <p class="text-sm font-semibold uppercase tracking-wider text-sk-royal">Stay informed</p>
+                <h2 class="mt-1 font-heading font-extrabold text-navy text-2xl sm:text-3xl">Latest Announcements</h2>
             </div>
-            <a href="#" class="text-sm font-semibold text-sk-royal hover:underline">View all events &rarr;</a>
+            <a href="#" class="text-sm font-semibold text-sk-royal hover:underline">View all announcements &rarr;</a>
         </div>
 
         <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {% for event in upcoming_events %}
+            {% for item in latest_announcements %}
             <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow">
-                <span class="inline-block rounded-full bg-sk-gold/20 px-3 py-1 text-xs font-semibold text-navy">Upcoming</span>
-                <h3 class="mt-4 font-heading font-bold text-lg text-navy">{{ event.title }}</h3>
-                <p class="mt-3 text-sm text-navy/70">{{ event.date }}</p>
-                <p class="text-sm text-navy/70">{{ event.venue }}</p>
-                <a href="{{ event.link }}" target="_blank" rel="noopener noreferrer"
-                   class="mt-5 inline-block text-sm font-semibold text-sk-royal hover:underline">
-                    View on Facebook &rarr;
-                </a>
+                <span class="inline-block rounded-full bg-sk-blue/10 px-3 py-1 text-xs font-semibold text-sk-royal">{{ item.category }}</span>
+                <h3 class="mt-4 font-heading font-bold text-lg text-navy">{{ item.title }}</h3>
+                <p class="mt-1 text-xs text-navy/50">{{ item.date }}</p>
+                <p class="mt-3 text-sm text-navy/70">{{ item.summary }}</p>
+                <a href="#" class="mt-5 inline-block text-sm font-semibold text-sk-royal hover:underline">Read more &rarr;</a>
             </article>
             {% empty %}
-            <p class="text-sm text-navy/70">No upcoming events yet. Please check back soon.</p>
+            <p class="text-sm text-navy/70">No announcements yet. Please check back soon.</p>
             {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Quick access to youth services -->
+<section class="bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div class="text-center">
+            <p class="text-sm font-semibold uppercase tracking-wider text-sk-royal">Youth services</p>
+            <h2 class="mt-1 font-heading font-extrabold text-navy text-2xl sm:text-3xl">How can we help you today?</h2>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+            <a href="#" class="group rounded-xl border border-slate-200 bg-white p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-sk-red/10 text-sk-red">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                </div>
+                <h3 class="mt-4 font-heading font-bold text-navy">Youth Registration</h3>
+                <p class="mt-2 text-sm text-navy/70">Register as a youth resident of Barangay Isabang.</p>
+            </a>
+
+            <a href="#" class="group rounded-xl border border-slate-200 bg-white p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-sk-green/10 text-sk-green">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <h3 class="mt-4 font-heading font-bold text-navy">Event Registration</h3>
+                <p class="mt-2 text-sm text-navy/70">Sign up for upcoming SK events and activities.</p>
+            </a>
+
+            <a href="#" class="group rounded-xl border border-slate-200 bg-white p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-sk-orange/10 text-sk-orange">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                </div>
+                <h3 class="mt-4 font-heading font-bold text-navy">Volunteer</h3>
+                <p class="mt-2 text-sm text-navy/70">Find ways to help in community projects.</p>
+            </a>
+
+            <a href="#" class="group rounded-xl border border-slate-200 bg-white p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-sk-blue/10 text-sk-blue">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <h3 class="mt-4 font-heading font-bold text-navy">Contact Us</h3>
+                <p class="mt-2 text-sm text-navy/70">Send us your questions, concerns, or feedback.</p>
+            </a>
+
         </div>
     </div>
 </section>
