@@ -260,6 +260,9 @@
   .mt-5 {
     margin-top: calc(var(--spacing) * 5);
   }
+  .mt-6 {
+    margin-top: calc(var(--spacing) * 6);
+  }
   .mt-8 {
     margin-top: calc(var(--spacing) * 8);
   }
@@ -287,6 +290,9 @@
   .h-1 {
     height: var(--spacing);
   }
+  .h-3 {
+    height: calc(var(--spacing) * 3);
+  }
   .h-6 {
     height: calc(var(--spacing) * 6);
   }
@@ -310,6 +316,9 @@
   }
   .min-h-screen {
     min-height: 100vh;
+  }
+  .w-3 {
+    width: calc(var(--spacing) * 3);
   }
   .w-6 {
     width: calc(var(--spacing) * 6);
@@ -372,6 +381,9 @@
   .gap-3 {
     gap: calc(var(--spacing) * 3);
   }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
   .gap-6 {
     gap: calc(var(--spacing) * 6);
   }
@@ -416,6 +428,12 @@
       border-color: color-mix(in oklab, var(--color-navy) 20%, transparent);
     }
   }
+  .border-sk-gold\/40 {
+    border-color: color-mix(in srgb, #E7B52E 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-sk-gold) 40%, transparent);
+    }
+  }
   .border-slate-200 {
     border-color: var(--color-slate-200);
   }
@@ -446,6 +464,12 @@
   .bg-sk-gold {
     background-color: var(--color-sk-gold);
   }
+  .bg-sk-gold\/10 {
+    background-color: color-mix(in srgb, #E7B52E 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-sk-gold) 10%, transparent);
+    }
+  }
   .bg-sk-green {
     background-color: var(--color-sk-green);
   }
@@ -455,6 +479,9 @@
       background-color: color-mix(in oklab, var(--color-sk-green) 10%, transparent);
     }
   }
+  .bg-sk-orange {
+    background-color: var(--color-sk-orange);
+  }
   .bg-sk-orange\/10 {
     background-color: color-mix(in srgb, #F18A3B 10%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -463,6 +490,9 @@
   }
   .bg-sk-pink {
     background-color: var(--color-sk-pink);
+  }
+  .bg-sk-red {
+    background-color: var(--color-sk-red);
   }
   .bg-sk-red\/10 {
     background-color: color-mix(in srgb, #E5263D 10%, transparent);
@@ -490,6 +520,9 @@
   }
   .p-4 {
     padding: calc(var(--spacing) * 4);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
   }
   .p-6 {
     padding: calc(var(--spacing) * 6);
@@ -823,6 +856,11 @@
     .lg\:text-6xl {
       font-size: var(--text-6xl);
       line-height: var(--tw-leading, var(--text-6xl--line-height));
+    }
+  }
+  @media (width >= 80rem) {
+    .xl\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 }

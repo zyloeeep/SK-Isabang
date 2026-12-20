@@ -77,4 +77,12 @@ def contact(request):
     return render(request, 'core/contact.html')
 
 def dashboard_home(request):
-    return render(request, 'dashboard/home.html')
+    stats = {
+        'total_youth': 0,
+        'verified_youth': 0,
+        'upcoming_events': 0,
+        'event_registrations': 0,
+        'ongoing_projects': 0,
+        'completed_projects': 0,
+    }
+    return render(request, 'dashboard/home.html', {'stats': stats})

@@ -4,10 +4,69 @@
 {% block page_title %}Dashboard Overview{% endblock %}
 
 {% block content %}
-<div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-    <h2 class="font-heading font-bold text-xl">Welcome to the SK Admin Dashboard</h2>
-    <p class="mt-2 text-sm text-navy/70">
-        This is the dashboard layout. Summary cards, tables, and charts come in the next steps.
-    </p>
+
+<!-- Note -->
+<div class="rounded-xl border border-sk-gold/40 bg-sk-gold/10 p-4 text-sm text-navy">
+    The numbers below show 0 until the modules are built and real records are added.
 </div>
+
+<!-- Summary cards -->
+<div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+
+    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+            <p class="text-sm font-medium text-navy/70">Total Registered Youth</p>
+            <span class="h-3 w-3 rounded-full bg-sk-red"></span>
+        </div>
+        <p class="mt-3 font-heading font-extrabold text-3xl">{{ stats.total_youth }}</p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+            <p class="text-sm font-medium text-navy/70">Verified Youth</p>
+            <span class="h-3 w-3 rounded-full bg-sk-green"></span>
+        </div>
+        <p class="mt-3 font-heading font-extrabold text-3xl">{{ stats.verified_youth }}</p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+            <p class="text-sm font-medium text-navy/70">Upcoming Events</p>
+            <span class="h-3 w-3 rounded-full bg-sk-gold"></span>
+        </div>
+        <p class="mt-3 font-heading font-extrabold text-3xl">{{ stats.upcoming_events }}</p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+            <p class="text-sm font-medium text-navy/70">Total Event Registrations</p>
+            <span class="h-3 w-3 rounded-full bg-sk-blue"></span>
+        </div>
+        <p class="mt-3 font-heading font-extrabold text-3xl">{{ stats.event_registrations }}</p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+            <p class="text-sm font-medium text-navy/70">Ongoing Projects</p>
+            <span class="h-3 w-3 rounded-full bg-sk-orange"></span>
+        </div>
+        <p class="mt-3 font-heading font-extrabold text-3xl">{{ stats.ongoing_projects }}</p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+            <p class="text-sm font-medium text-navy/70">Completed Projects</p>
+            <span class="h-3 w-3 rounded-full bg-sk-pink"></span>
+        </div>
+        <p class="mt-3 font-heading font-extrabold text-3xl">{{ stats.completed_projects }}</p>
+    </div>
+
+</div>
+
+<!-- Recent activities -->
+<div class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="font-heading font-bold text-lg">Recent Administrative Activities</h2>
+    <p class="mt-3 text-sm text-navy/70">No activities recorded yet.</p>
+</div>
+
 {% endblock %}
