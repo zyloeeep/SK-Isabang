@@ -49,3 +49,6 @@ def home(request):
         'upcoming_events': upcoming_events,
         'latest_announcements': latest_announcements,
     })
+
+def about(request):
+    return render(request, 'core/about.html')
