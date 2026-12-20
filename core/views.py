@@ -70,3 +70,8 @@ def officials(request):
         {'name': 'SAMPLE: Name to be added', 'position': 'SK Treasurer', 'committee': 'Committee to be added'},
     ]
     return render(request, 'core/officials.html', {'sk_officials': sk_officials})
+
+
+
+def contact(request):
+    return render(request, 'core/contact.html')
