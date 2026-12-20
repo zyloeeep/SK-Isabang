@@ -128,3 +128,5 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+TAILWIND_CLI_SRC_CSS = BASE_DIR / 'assets' / 'input.css'
