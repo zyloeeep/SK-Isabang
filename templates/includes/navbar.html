@@ -1,0 +1,49 @@
+{% load static %}
+<header class="bg-navy text-white sticky top-0 z-50">
+    <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between">
+
+            <!-- Logo and name -->
+            <a href="{% url 'home' %}" class="flex items-center gap-3">
+                <img src="{% static 'images/sk-logo.png' %}" alt="SK Barangay Isabang logo" class="h-10 w-10 object-contain">
+                <span class="font-heading font-extrabold text-lg leading-tight">
+                    ISABANG TAYABAS YOUTH
+                </span>
+            </a>
+
+            <!-- Desktop links (hidden on phones) -->
+            <div class="hidden lg:flex items-center gap-6 text-sm font-medium">
+                <a href="{% url 'home' %}" class="hover:text-sk-gold transition-colors">Home</a>
+                <a href="#" class="hover:text-sk-gold transition-colors">About</a>
+                <a href="#" class="hover:text-sk-gold transition-colors">Officials</a>
+                <a href="#" class="hover:text-sk-gold transition-colors">Announcements</a>
+                <a href="#" class="hover:text-sk-gold transition-colors">Programs</a>
+                <a href="#" class="hover:text-sk-gold transition-colors">Events</a>
+                <a href="#" class="hover:text-sk-gold transition-colors">Projects</a>
+                <a href="#" class="hover:text-sk-gold transition-colors">Transparency</a>
+                <a href="#" class="hover:text-sk-gold transition-colors">Contact</a>
+            </div>
+
+            <!-- Menu button (phones and tablets only) -->
+            <button id="menu-button" type="button" aria-label="Toggle menu" aria-expanded="false"
+                    class="lg:hidden inline-flex items-center justify-center rounded-md p-2 hover:bg-white/10">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile menu (hidden until the button is clicked) -->
+        <div id="mobile-menu" class="hidden lg:hidden pb-4 text-sm font-medium">
+            <a href="{% url 'home' %}" class="block rounded-md px-3 py-2 hover:bg-white/10">Home</a>
+            <a href="#" class="block rounded-md px-3 py-2 hover:bg-white/10">About</a>
+            <a href="#" class="block rounded-md px-3 py-2 hover:bg-white/10">Officials</a>
+            <a href="#" class="block rounded-md px-3 py-2 hover:bg-white/10">Announcements</a>
+            <a href="#" class="block rounded-md px-3 py-2 hover:bg-white/10">Programs</a>
+            <a href="#" class="block rounded-md px-3 py-2 hover:bg-white/10">Events</a>
+            <a href="#" class="block rounded-md px-3 py-2 hover:bg-white/10">Projects</a>
+            <a href="#" class="block rounded-md px-3 py-2 hover:bg-white/10">Transparency</a>
+            <a href="#" class="block rounded-md px-3 py-2 hover:bg-white/10">Contact</a>
+        </div>
+    </nav>
+</header>

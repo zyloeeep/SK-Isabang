@@ -1,0 +1,58 @@
+{% load static %}
+<footer class="bg-navy text-white">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+
+            <!-- About -->
+            <div class="lg:col-span-2">
+                <a href="{% url 'home' %}" class="flex items-center gap-3">
+                    <img src="{% static 'images/sk-logo.png' %}" alt="SK Barangay Isabang logo" class="h-12 w-12 object-contain">
+                    <span class="font-heading font-extrabold text-lg leading-tight">
+                        ISABANG TAYABAS YOUTH
+                    </span>
+                </a>
+                <p class="mt-4 max-w-md text-sm text-white/70">
+                    Sangguniang Kabataan of Barangay Isabang, City of Tayabas, Quezon Province.
+                    Empowering the Youth. Building the Community.
+                </p>
+            </div>
+
+            <!-- Quick links -->
+            <div>
+                <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-sk-gold">Quick Links</h3>
+                <ul class="mt-4 space-y-2 text-sm text-white/70">
+                    <li><a href="{% url 'home' %}" class="hover:text-white transition-colors">Home</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Announcements</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Events</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Transparency</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact (placeholders) -->
+            <div>
+                <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-sk-gold">Contact</h3>
+                <ul class="mt-4 space-y-2 text-sm text-white/70">
+                    <li>Barangay Isabang, Tayabas City, Quezon</li>
+                    <li>
+                        Email:
+                        <a href="mailto:kiloskabataangisabangin@gmail.com" class="break-all hover:text-white transition-colors">
+                            kiloskabataangisabangin@gmail.com
+                        </a>
+                    </li>
+                    <li>
+                        Facebook:
+                        <a href="https://www.facebook.com/profile.php?id=61553684013380" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+                            Visit our page
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom line -->
+        <div class="mt-10 border-t border-white/10 pt-6 text-center text-xs text-white/50">
+            &copy; {% now "Y" %} Sangguniang Kabataan of Barangay Isabang. All rights reserved.
+        </div>
+    </div>
+</footer>

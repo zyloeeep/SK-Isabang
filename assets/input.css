@@ -1,1 +1,18 @@
 @import "tailwindcss";
+
+@theme {
+    --color-navy: #171727;
+    --color-softwhite: #F5F5F2;
+
+    --color-sk-red: #E5263D;
+    --color-sk-gold: #E7B52E;
+    --color-sk-green: #27A85A;
+    --color-sk-blue: #168FC4;
+    --color-sk-pink: #EB4B91;
+    --color-sk-orange: #F18A3B;
+    --color-sk-royal: #183E70;
+    --color-sk-lime: #7BCB54;
+
+    --font-heading: "Manrope", sans-serif;
+    --font-sans: "Inter", sans-serif;
+}
