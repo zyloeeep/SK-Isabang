@@ -52,3 +52,21 @@ def home(request):
 
 def about(request):
     return render(request, 'core/about.html')
+
+
+
+def officials(request):
+    # SAMPLE DATA ONLY. Real officials will come from the database later.
+    sk_officials = [
+        {'name': 'SAMPLE: Name to be added', 'position': 'SK Chairperson', 'committee': 'Committee to be added'},
+        {'name': 'SAMPLE: Name to be added', 'position': 'SK Kagawad', 'committee': 'Committee to be added'},
+        {'name': 'SAMPLE: Name to be added', 'position': 'SK Kagawad', 'committee': 'Committee to be added'},
+        {'name': 'SAMPLE: Name to be added', 'position': 'SK Kagawad', 'committee': 'Committee to be added'},
+        {'name': 'SAMPLE: Name to be added', 'position': 'SK Kagawad', 'committee': 'Committee to be added'},
+        {'name': 'SAMPLE: Name to be added', 'position': 'SK Kagawad', 'committee': 'Committee to be added'},
+        {'name': 'SAMPLE: Name to be added', 'position': 'SK Kagawad', 'committee': 'Committee to be added'},
+        {'name': 'SAMPLE: Name to be added', 'position': 'SK Kagawad', 'committee': 'Committee to be added'},
+        {'name': 'SAMPLE: Name to be added', 'position': 'SK Secretary', 'committee': 'Committee to be added'},
+        {'name': 'SAMPLE: Name to be added', 'position': 'SK Treasurer', 'committee': 'Committee to be added'},
+    ]
+    return render(request, 'core/officials.html', {'sk_officials': sk_officials})
