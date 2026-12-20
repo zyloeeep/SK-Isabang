@@ -1,4 +1,8 @@
 asgiref==3.14.0
+click==8.5.1
 Django==6.1.4
+django-click==2.5.0
+django-tailwind-cli==4.11.0
+semver==3.2.2
 sqlparse==0.6.1
 tzdata==2026.6
