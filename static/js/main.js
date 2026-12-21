@@ -32,3 +32,29 @@ document.addEventListener('DOMContentLoaded', function () {
     toggleButton.addEventListener('click', toggleSidebar);
     overlay.addEventListener('click', toggleSidebar);
 });
+
+
+// Show / hide password buttons
+document.addEventListener('DOMContentLoaded', function () {
+    const toggleButtons = document.querySelectorAll('[data-toggle-password]');
+
+    toggleButtons.forEach(function (button) {
+        const input = document.getElementById(button.dataset.togglePassword);
+        const showIcon = button.querySelector('[data-icon-show]');
+        const hideIcon = button.querySelector('[data-icon-hide]');
+
+        if (!input) {
+            return;
+        }
+
+        button.addEventListener('click', function () {
+            const isHidden = input.type === 'password';
+
+            input.type = isHidden ? 'text' : 'password';
+            showIcon.classList.toggle('hidden', isHidden);
+            hideIcon.classList.toggle('hidden', !isHidden);
+            button.setAttribute('aria-pressed', String(isHidden));
+            button.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        });
+    });
+});

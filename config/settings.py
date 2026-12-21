@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django_tailwind_cli',
     'core',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -130,3 +131,5 @@ MAILERS = {
 }
 
 TAILWIND_CLI_SRC_CSS = BASE_DIR / 'assets' / 'input.css'
+
+AUTH_USER_MODEL = 'accounts.User'
