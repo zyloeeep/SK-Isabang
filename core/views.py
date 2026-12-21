@@ -77,6 +77,7 @@ def contact(request):
     return render(request, 'core/contact.html')
 
 def dashboard_home(request):
+    # Placeholder numbers. Real counts will come from the database in later phases.
     stats = {
         'total_youth': 0,
         'verified_youth': 0,
@@ -85,7 +86,19 @@ def dashboard_home(request):
         'ongoing_projects': 0,
         'completed_projects': 0,
     }
-    return render(request, 'dashboard/home.html', {'stats': stats})
+
+    # Placeholder chart data. All zeros until real records exist.
+    chart_data = {
+        'registration_labels': ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        'registration_values': [0, 0, 0, 0, 0, 0],
+        'project_labels': ['Proposed', 'Approved', 'Ongoing', 'Completed'],
+        'project_values': [0, 0, 0, 0],
+    }
+
+    return render(request, 'dashboard/home.html', {
+        'stats': stats,
+        'chart_data': chart_data,
+    })
 
 
 
