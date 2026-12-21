@@ -86,3 +86,14 @@ def dashboard_home(request):
         'completed_projects': 0,
     }
     return render(request, 'dashboard/home.html', {'stats': stats})
+
+
+
+def dashboard_youth(request):
+    # SAMPLE DATA ONLY. Real youth records will come from the database later.
+    youth_list = [
+        {'name': 'SAMPLE: Youth One', 'age': '--', 'purok': '--', 'status': 'Verified'},
+        {'name': 'SAMPLE: Youth Two', 'age': '--', 'purok': '--', 'status': 'Pending'},
+        {'name': 'SAMPLE: Youth Three', 'age': '--', 'purok': '--', 'status': 'Verified'},
+    ]
+    return render(request, 'dashboard/youth_list.html', {'youth_list': youth_list})

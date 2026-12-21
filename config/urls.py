@@ -9,4 +9,5 @@ urlpatterns = [
     path('officials/', views.officials, name='officials'),
     path('contact/', views.contact, name='contact'),
     path('dashboard/', views.dashboard_home, name='dashboard_home'),
+    path('dashboard/youth/', views.dashboard_youth, name='dashboard_youth'),
 ]
