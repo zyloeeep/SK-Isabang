@@ -32,7 +32,7 @@
             <a href="{% url 'dashboard_youth' %}" class="mt-1 block rounded-md px-3 py-2 {% if request.resolver_match.url_name == 'dashboard_youth' %}bg-white/10{% else %}text-white/70 hover:bg-white/10 hover:text-white{% endif %}">Youth Management</a>
             {% endif %}
             {% if 'announcements' in allowed_modules %}
-            <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Announcements</a>
+            <a href="{% url 'dashboard_announcements' %}" class="mt-1 block rounded-md px-3 py-2 {% if request.resolver_match.url_name == 'dashboard_announcements' or request.resolver_match.url_name == 'dashboard_announcement_create' %}bg-white/10{% else %}text-white/70 hover:bg-white/10 hover:text-white{% endif %}">Announcements</a>
             {% endif %}
             {% if 'programs' in allowed_modules %}
             <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Programs</a>
@@ -101,10 +101,17 @@
 
         <!-- Page content -->
         <main class="p-4 sm:p-6 lg:p-8">
+            {% if messages %}
+            {% for message in messages %}
+            <div class="mb-4 rounded-lg border border-sk-green/30 bg-sk-green/10 p-3 text-sm text-navy">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+
             {% block content %}
             {% endblock %}
         </main>
     </div>
+
     <script src="{% static 'js/main.js' %}"></script>
     {% block scripts %}{% endblock %}
 </body>

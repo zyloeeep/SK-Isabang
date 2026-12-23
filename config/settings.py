@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django_tailwind_cli',
     'core',
     'accounts',
+    'announcements',
 ]
 
 MIDDLEWARE = [
