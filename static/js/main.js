@@ -58,3 +58,56 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
+
+
+// Delete confirmation pop-up
+document.addEventListener('DOMContentLoaded', function () {
+    const modal = document.getElementById('delete-modal');
+    const form = document.getElementById('delete-modal-form');
+    const nameLabel = document.getElementById('delete-modal-name');
+
+    if (!modal || !form || !nameLabel) {
+        return;
+    }
+
+    let lastButton = null;
+
+    function openModal(button) {
+        lastButton = button;
+        form.action = button.dataset.deleteUrl;
+        nameLabel.textContent = button.dataset.deleteTitle;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modal.querySelector('[data-delete-cancel]').focus();
+    }
+
+    function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        if (lastButton) {
+            lastButton.focus();
+        }
+    }
+
+    // Open when a Delete button is clicked
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('[data-delete-url]');
+        if (button) {
+            openModal(button);
+        }
+    });
+
+    // Close with Cancel, or by clicking the dark area outside the box
+    modal.addEventListener('click', function (event) {
+        if (event.target === modal || event.target.closest('[data-delete-cancel]')) {
+            closeModal();
+        }
+    });
+
+    // Close with the Escape key
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+            closeModal();
+        }
+    });
+});

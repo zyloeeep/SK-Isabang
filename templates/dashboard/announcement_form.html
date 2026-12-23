@@ -1,7 +1,7 @@
 {% extends "dashboard/base_dashboard.html" %}
 
-{% block title %}New Announcement{% endblock %}
-{% block page_title %}New Announcement{% endblock %}
+{% block title %}{{ heading }}{% endblock %}
+{% block page_title %}{{ heading }}{% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
@@ -70,7 +70,7 @@
             </a>
             <button type="submit"
                     class="rounded-lg bg-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-sk-royal transition-colors">
-                Save announcement
+                {{ button_label }}
             </button>
         </div>
     </form>

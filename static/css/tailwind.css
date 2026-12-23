@@ -6,6 +6,7 @@
     --font-sans: "Inter", sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
     monospace;
+    --color-red-700: oklch(50.5% 0.213 27.518);
     --color-slate-100: oklch(96.8% 0.007 247.896);
     --color-slate-200: oklch(92.9% 0.013 255.508);
     --color-slate-300: oklch(86.9% 0.022 252.894);
@@ -388,6 +389,9 @@
   .flex-1 {
     flex: 1;
   }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
   .-translate-x-full {
     --tw-translate-x: -100%;
     translate: var(--tw-translate-x) var(--tw-translate-y);
@@ -483,6 +487,10 @@
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
   }
+  .border-l-4 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 4px;
+  }
   .border-navy\/20 {
     border-color: color-mix(in srgb, #171727 20%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -495,11 +503,8 @@
       border-color: color-mix(in oklab, var(--color-sk-gold) 40%, transparent);
     }
   }
-  .border-sk-green\/30 {
-    border-color: color-mix(in srgb, #27A85A 30%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--color-sk-green) 30%, transparent);
-    }
+  .border-sk-green {
+    border-color: var(--color-sk-green);
   }
   .border-sk-red\/30 {
     border-color: color-mix(in srgb, #E5263D 30%, transparent);
@@ -567,6 +572,12 @@
       background-color: color-mix(in oklab, var(--color-sk-green) 15%, transparent);
     }
   }
+  .bg-sk-green\/25 {
+    background-color: color-mix(in srgb, #27A85A 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-sk-green) 25%, transparent);
+    }
+  }
   .bg-sk-orange {
     background-color: var(--color-sk-orange);
   }
@@ -623,6 +634,9 @@
   }
   .p-8 {
     padding: calc(var(--spacing) * 8);
+  }
+  .px-1 {
+    padding-inline: var(--spacing);
   }
   .px-3 {
     padding-inline: calc(var(--spacing) * 3);
@@ -748,8 +762,17 @@
   .break-all {
     word-break: break-all;
   }
+  .whitespace-nowrap {
+    white-space: nowrap;
+  }
   .text-navy {
     color: var(--color-navy);
+  }
+  .text-navy\/30 {
+    color: color-mix(in srgb, #171727 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-navy) 30%, transparent);
+    }
   }
   .text-navy\/50 {
     color: color-mix(in srgb, #171727 50%, transparent);
@@ -817,6 +840,10 @@
     --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .shadow-xl {
+    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
   .filter {
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
   }
@@ -841,6 +868,9 @@
     }
     .hover\:bg-navy:hover {
       background-color: var(--color-navy);
+    }
+    .hover\:bg-red-700:hover {
+      background-color: var(--color-red-700);
     }
     .hover\:bg-sk-royal:hover {
       background-color: var(--color-sk-royal);

@@ -26,7 +26,7 @@
         </div>
 
         <nav class="px-3 py-4 text-sm font-medium">
-            <a href="{% url 'dashboard_home' %}" class="block rounded-md px-3 py-2 {% if request.resolver_match.url_name == 'dashboard_home' %}bg-white/10{% else %}text-white/70 hover:bg-white/10 hover:text-white{% endif %}">Dashboard Overview</a>
+            <a href="{% url 'dashboard_home' %}" class="block rounded-md px-3 py-2 {% if 'announcement' in request.resolver_match.url_name %}bg-white/10{% else %}text-white/70 hover:bg-white/10 hover:text-white{% endif %}">Dashboard Overview</a>
 
             {% if 'youth' in allowed_modules %}
             <a href="{% url 'dashboard_youth' %}" class="mt-1 block rounded-md px-3 py-2 {% if request.resolver_match.url_name == 'dashboard_youth' %}bg-white/10{% else %}text-white/70 hover:bg-white/10 hover:text-white{% endif %}">Youth Management</a>
@@ -103,7 +103,12 @@
         <main class="p-4 sm:p-6 lg:p-8">
             {% if messages %}
             {% for message in messages %}
-            <div class="mb-4 rounded-lg border border-sk-green/30 bg-sk-green/10 p-3 text-sm text-navy">{{ message }}</div>
+            <div class="mb-4 flex items-center gap-3 rounded-lg border border-sk-green border-l-4 bg-sk-green/25 p-3 text-sm font-medium text-navy">
+                <svg class="h-5 w-5 shrink-0 text-sk-green" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>{{ message }}</span>
+            </div>
             {% endfor %}
             {% endif %}
 

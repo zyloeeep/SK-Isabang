@@ -1,12 +1,22 @@
 from django.contrib import messages
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from django.views.decorators.http import require_POST
 
 from accounts.decorators import role_required
 from accounts.permissions import MODULE_ACCESS
 
 from .forms import AnnouncementForm
 from .models import Announcement
+
+
+def _apply_publish_rules(announcement):
+    """Keep the published date in step with the status."""
+    if announcement.status == Announcement.Status.PUBLISHED:
+        if announcement.published_at is None:
+            announcement.published_at = timezone.now()
+    else:
+        announcement.published_at = None
 
 
 @role_required(*MODULE_ACCESS['announcements'])
@@ -36,12 +46,46 @@ def announcement_create(request):
         if form.is_valid():
             announcement = form.save(commit=False)
             announcement.author = request.user
-            if announcement.status == Announcement.Status.PUBLISHED:
-                announcement.published_at = timezone.now()
+            _apply_publish_rules(announcement)
             announcement.save()
             messages.success(request, 'Announcement saved.')
             return redirect('dashboard_announcements')
     else:
         form = AnnouncementForm()
 
-    return render(request, 'dashboard/announcement_form.html', {'form': form})
+    return render(request, 'dashboard/announcement_form.html', {
+        'form': form,
+        'heading': 'New Announcement',
+        'button_label': 'Save announcement',
+    })
+
+
+@role_required(*MODULE_ACCESS['announcements'])
+def announcement_update(request, pk):
+    announcement = get_object_or_404(Announcement, pk=pk)
+
+    if request.method == 'POST':
+        form = AnnouncementForm(request.POST, instance=announcement)
+        if form.is_valid():
+            announcement = form.save(commit=False)
+            _apply_publish_rules(announcement)
+            announcement.save()
+            messages.success(request, 'Announcement updated.')
+            return redirect('dashboard_announcements')
+    else:
+        form = AnnouncementForm(instance=announcement)
+
+    return render(request, 'dashboard/announcement_form.html', {
+        'form': form,
+        'heading': 'Edit Announcement',
+        'button_label': 'Save changes',
+    })
+
+
+@role_required(*MODULE_ACCESS['announcements'])
+@require_POST
+def announcement_delete(request, pk):
+    announcement = get_object_or_404(Announcement, pk=pk)
+    announcement.delete()
+    messages.success(request, 'Announcement deleted.')
+    return redirect('dashboard_announcements')
