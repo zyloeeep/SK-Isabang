@@ -1,7 +1,6 @@
 from django.shortcuts import render
-
-from accounts.decorators import dashboard_access_required
-
+from accounts.decorators import dashboard_access_required, role_required
+from accounts.permissions import MODULE_ACCESS
 
 def home(request):
     # SAMPLE DATA ONLY. We will replace this with real data from the database later.
@@ -104,7 +103,7 @@ def dashboard_home(request):
     })
 
 
-@dashboard_access_required
+@role_required(*MODULE_ACCESS['youth'])
 def dashboard_youth(request):
     # SAMPLE DATA ONLY. Real youth records will come from the database later.
     youth_list = [

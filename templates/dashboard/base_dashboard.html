@@ -27,19 +27,46 @@
 
         <nav class="px-3 py-4 text-sm font-medium">
             <a href="{% url 'dashboard_home' %}" class="block rounded-md px-3 py-2 {% if request.resolver_match.url_name == 'dashboard_home' %}bg-white/10{% else %}text-white/70 hover:bg-white/10 hover:text-white{% endif %}">Dashboard Overview</a>
-<a href="{% url 'dashboard_youth' %}" class="mt-1 block rounded-md px-3 py-2 {% if request.resolver_match.url_name == 'dashboard_youth' %}bg-white/10{% else %}text-white/70 hover:bg-white/10 hover:text-white{% endif %}">Youth Management</a>
+
+            {% if 'youth' in allowed_modules %}
+            <a href="{% url 'dashboard_youth' %}" class="mt-1 block rounded-md px-3 py-2 {% if request.resolver_match.url_name == 'dashboard_youth' %}bg-white/10{% else %}text-white/70 hover:bg-white/10 hover:text-white{% endif %}">Youth Management</a>
+            {% endif %}
+            {% if 'announcements' in allowed_modules %}
             <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Announcements</a>
+            {% endif %}
+            {% if 'programs' in allowed_modules %}
             <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Programs</a>
+            {% endif %}
+            {% if 'events' in allowed_modules %}
             <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Events</a>
+            {% endif %}
+            {% if 'registrations' in allowed_modules %}
             <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Event Registrations</a>
+            {% endif %}
+            {% if 'attendance' in allowed_modules %}
             <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Attendance</a>
+            {% endif %}
+            {% if 'projects' in allowed_modules %}
             <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Projects</a>
+            {% endif %}
+            {% if 'transparency' in allowed_modules %}
             <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Transparency</a>
+            {% endif %}
+            {% if 'documents' in allowed_modules %}
             <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Documents</a>
+            {% endif %}
+            {% if 'officials' in allowed_modules %}
             <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">SK Officials</a>
+            {% endif %}
+            {% if 'messages' in allowed_modules %}
             <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Messages and Inquiries</a>
+            {% endif %}
+            {% if 'users' in allowed_modules %}
             <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">User Management</a>
+            {% endif %}
+            {% if 'activity_logs' in allowed_modules %}
             <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Activity Logs</a>
+            {% endif %}
         </nav>
 
         <div class="border-t border-white/10 px-3 py-4 text-sm font-medium">
