@@ -13,4 +13,5 @@ urlpatterns = [
     path('dashboard/', views.dashboard_home, name='dashboard_home'),
     path('dashboard/youth/', views.dashboard_youth, name='dashboard_youth'),
     path('dashboard/announcements/', include('announcements.urls')),
+    path('announcements/', include('announcements.public_urls')),
 ]

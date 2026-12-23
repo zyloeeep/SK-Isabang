@@ -2,7 +2,7 @@ from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
-
+from django.http import Http404
 from accounts.decorators import role_required
 from accounts.permissions import MODULE_ACCESS
 
@@ -89,3 +89,21 @@ def announcement_delete(request, pk):
     announcement.delete()
     messages.success(request, 'Announcement deleted.')
     return redirect('dashboard_announcements')
+
+
+
+def public_announcement_list(request):
+    announcements = Announcement.objects.filter(status=Announcement.Status.PUBLISHED)
+    return render(request, 'announcements/public_list.html', {
+        'announcements': announcements,
+    })
+
+
+def public_announcement_detail(request, pk):
+    announcement = get_object_or_404(Announcement, pk=pk)
+    # Drafts are private: show "not found" instead of the page
+    if announcement.status != Announcement.Status.PUBLISHED:
+        raise Http404
+    return render(request, 'announcements/public_detail.html', {
+        'announcement': announcement,
+    })

@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from accounts.decorators import dashboard_access_required, role_required
 from accounts.permissions import MODULE_ACCESS
+from announcements.models import Announcement
 
 def home(request):
     # SAMPLE DATA ONLY. We will replace this with real data from the database later.
@@ -25,26 +26,9 @@ def home(request):
         },
     ]
 
-    latest_announcements = [
-        {
-            'category': 'Announcement',
-            'title': 'SAMPLE: Announcement Title One',
-            'date': 'Date to be announced',
-            'summary': 'This is sample text. The real announcement summary will appear here.',
-        },
-        {
-            'category': 'Youth Advisory',
-            'title': 'SAMPLE: Announcement Title Two',
-            'date': 'Date to be announced',
-            'summary': 'This is sample text. The real announcement summary will appear here.',
-        },
-        {
-            'category': 'Community Update',
-            'title': 'SAMPLE: Announcement Title Three',
-            'date': 'Date to be announced',
-            'summary': 'This is sample text. The real announcement summary will appear here.',
-        },
-    ]
+    latest_announcements = Announcement.objects.filter(
+        status=Announcement.Status.PUBLISHED
+    )[:3]
 
     return render(request, 'core/home.html', {
         'upcoming_events': upcoming_events,
