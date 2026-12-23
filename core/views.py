@@ -1,5 +1,7 @@
 from django.shortcuts import render
 
+from accounts.decorators import dashboard_access_required
+
 
 def home(request):
     # SAMPLE DATA ONLY. We will replace this with real data from the database later.
@@ -50,9 +52,9 @@ def home(request):
         'latest_announcements': latest_announcements,
     })
 
+
 def about(request):
     return render(request, 'core/about.html')
-
 
 
 def officials(request):
@@ -72,10 +74,11 @@ def officials(request):
     return render(request, 'core/officials.html', {'sk_officials': sk_officials})
 
 
-
 def contact(request):
     return render(request, 'core/contact.html')
 
+
+@dashboard_access_required
 def dashboard_home(request):
     # Placeholder numbers. Real counts will come from the database in later phases.
     stats = {
@@ -101,7 +104,7 @@ def dashboard_home(request):
     })
 
 
-
+@dashboard_access_required
 def dashboard_youth(request):
     # SAMPLE DATA ONLY. Real youth records will come from the database later.
     youth_list = [
