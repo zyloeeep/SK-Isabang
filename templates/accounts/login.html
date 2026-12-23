@@ -18,7 +18,7 @@
 
             <form method="post" class="mt-6 space-y-4">
                 {% csrf_token %}
-
+                <input type="hidden" name="next" value="{{ next }}">
                 <div>
                     <label for="username" class="block text-sm font-medium text-navy">Username</label>
                     <input type="text" id="username" name="username" required autofocus autocomplete="username"
