@@ -35,7 +35,7 @@
             <a href="{% url 'dashboard_announcements' %}" class="mt-1 block rounded-md px-3 py-2 {% if request.resolver_match.url_name == 'dashboard_announcements' or request.resolver_match.url_name == 'dashboard_announcement_create' %}bg-white/10{% else %}text-white/70 hover:bg-white/10 hover:text-white{% endif %}">Announcements</a>
             {% endif %}
             {% if 'programs' in allowed_modules %}
-            <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Programs</a>
+            <a href="{% url 'dashboard_programs' %}" class="mt-1 block rounded-md px-3 py-2 {% if 'program' in request.resolver_match.url_name %}bg-white/10{% else %}text-white/70 hover:bg-white/10 hover:text-white{% endif %}">Programs</a>
             {% endif %}
             {% if 'events' in allowed_modules %}
             <a href="#" class="mt-1 block rounded-md px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white">Events</a>

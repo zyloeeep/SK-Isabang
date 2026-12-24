@@ -1,0 +1,88 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}{{ heading }}{% endblock %}
+{% block page_title %}{{ heading }}{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+
+    <form method="post" class="space-y-5">
+        {% csrf_token %}
+
+        <!-- Title -->
+        <div>
+            <label for="id_title" class="block text-sm font-medium text-navy">Title</label>
+            <input type="text" id="id_title" name="title" maxlength="200" required
+                   value="{{ form.title.value|default:'' }}"
+                   class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sk-royal focus:outline-none focus:ring-1 focus:ring-sk-royal">
+            {% for error in form.title.errors %}<p class="mt-1 text-xs text-sk-red">{{ error }}</p>{% endfor %}
+        </div>
+
+        <!-- Category and status -->
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+                <label for="id_category" class="block text-sm font-medium text-navy">Category</label>
+                <select id="id_category" name="category"
+                        class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sk-royal focus:outline-none focus:ring-1 focus:ring-sk-royal">
+                    {% for value, label in form.category.field.choices %}
+                    <option value="{{ value }}" {% if form.category.value == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+                {% for error in form.category.errors %}<p class="mt-1 text-xs text-sk-red">{{ error }}</p>{% endfor %}
+            </div>
+
+            <div>
+                <label for="id_status" class="block text-sm font-medium text-navy">Status</label>
+                <select id="id_status" name="status"
+                        class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sk-royal focus:outline-none focus:ring-1 focus:ring-sk-royal">
+                    {% for value, label in form.status.field.choices %}
+                    <option value="{{ value }}" {% if form.status.value == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+                <p class="mt-1 text-xs text-navy/60">Draft is private. Published shows on the public website.</p>
+                {% for error in form.status.errors %}<p class="mt-1 text-xs text-sk-red">{{ error }}</p>{% endfor %}
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div>
+            <label for="id_summary" class="block text-sm font-medium text-navy">Short summary</label>
+            <input type="text" id="id_summary" name="summary" maxlength="300" required
+                   value="{{ form.summary.value|default:'' }}"
+                   class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sk-royal focus:outline-none focus:ring-1 focus:ring-sk-royal">
+            <p class="mt-1 text-xs text-navy/60">Shown on cards. Up to 300 characters.</p>
+            {% for error in form.summary.errors %}<p class="mt-1 text-xs text-sk-red">{{ error }}</p>{% endfor %}
+        </div>
+
+        <!-- Description -->
+        <div>
+            <label for="id_description" class="block text-sm font-medium text-navy">Full description</label>
+            <textarea id="id_description" name="description" rows="8" required
+                      class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sk-royal focus:outline-none focus:ring-1 focus:ring-sk-royal">{{ form.description.value|default:'' }}</textarea>
+            {% for error in form.description.errors %}<p class="mt-1 text-xs text-sk-red">{{ error }}</p>{% endfor %}
+        </div>
+
+        <!-- Featured -->
+        <div class="flex items-start gap-3">
+            <input type="checkbox" id="id_is_featured" name="is_featured" {% if form.is_featured.value %}checked{% endif %}
+                   class="mt-1 h-4 w-4 rounded border-slate-300 text-sk-royal focus:ring-sk-royal">
+            <label for="id_is_featured" class="text-sm text-navy">
+                <span class="font-medium">Feature on the homepage</span>
+                <span class="block text-xs text-navy/60">Only published programs are shown.</span>
+            </label>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
+            <a href="{% url 'dashboard_programs' %}"
+               class="rounded-lg border border-slate-300 px-5 py-2.5 text-center text-sm font-semibold text-navy hover:border-sk-royal hover:text-sk-royal transition-colors">
+                Cancel
+            </a>
+            <button type="submit"
+                    class="rounded-lg bg-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-sk-royal transition-colors">
+                {{ button_label }}
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
